@@ -24,6 +24,7 @@ except ImportError:
 
 from config import settings
 from src import ai_engine
+from src.offers_ui import render_offers_html
 from src.travel_planner import PlanResult, TravelPlannerError, generate_plan
 from src.validators import TripFormInput
 from utils.formatting import format_currency, plan_to_markdown
@@ -389,17 +390,23 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown(
-    """
-    <div class="tg-hero">
-        <h2>Plan smarter. Travel better.</h2>
-        <p>Tell Wanderly where you're going, your budget, how many days you have, and what you
-        love doing — it'll build a personalized itinerary, hotel picks, packing list, and budget
-        breakdown for you in seconds.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+main_tab1, main_tab2 = st.tabs(["🏷️ Travel Offers", "✈️ AI Travel Planner"])
+
+with main_tab1:
+    components.html(render_offers_html(), height=850, scrolling=True)
+
+with main_tab2:
+    st.markdown(
+        """
+        <div class="tg-hero">
+            <h2>Plan smarter. Travel better.</h2>
+            <p>Tell Wanderly where you're going, your budget, how many days you have, and what you
+            love doing — it'll build a personalized itinerary, hotel picks, packing list, and budget
+            breakdown for you in seconds.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 if settings.demo_mode:
     st.markdown(
